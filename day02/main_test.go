@@ -3,15 +3,15 @@ package main
 import "testing"
 
 func TestPart1(t *testing.T) {
-	// if Part1("roygbv") != 11 {
-	// 	t.Errorf(`Output for "roygbv" does not match 11, but got %d`, Part1("roygbv"))
-	// }
-	// if Part1("vbgyor") != 30 {
-	// 	t.Errorf(`Output for "vbgyor" does not match 30, but got %d`, Part1("vbgyor"))
-	// }
-	// if Part1("vvvvvv") != 35 {
-	// 	t.Errorf(`Output for "vvvvvv" does not match 35, but got %d`, Part1("vvvvvv"))
-	// }
+	if Part1("roygbv") != 11 {
+		t.Errorf(`Output for "roygbv" does not match 11, but got %d`, Part1("roygbv"))
+	}
+	if Part1("vbgyor") != 30 {
+		t.Errorf(`Output for "vbgyor" does not match 30, but got %d`, Part1("vbgyor"))
+	}
+	if Part1("vvvvvv") != 35 {
+		t.Errorf(`Output for "vvvvvv" does not match 35, but got %d`, Part1("vvvvvv"))
+	}
 }
 
 func TestPart2(t *testing.T) {
