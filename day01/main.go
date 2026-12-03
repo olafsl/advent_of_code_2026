@@ -18,27 +18,66 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	// nums, err := input.StringsToInts(lines)
-	// if err != nil {
-	//	log.Fatal(err)
-	//}
-
-	fmt.Println("Part 1:", part1(lines))
-	fmt.Println("Part 2:", part2(lines))
-}
-
-func part1(nums []string) int {
-	ids := make(map[string]int)
-
-	for _, id := range(nums) {
-		fmt.Println("Id: ", id)
-		ids[id] += 1
-		fmt.Println("Ids: ", ids)
+	nums, err := input.StringsToInts(lines)
+	if err != nil {
+		log.Fatal(err)
 	}
 
-	return 9
+	ids := make(map[int]int)
+
+	for _, id := range(nums) {
+		ids[id] += 1
+	}
+
+	fmt.Println("Part 1:", part1(ids))
+	fmt.Println("Part 2:", part2(ids))
 }
 
-func part2(nums []string) int {
-	return 0
+func part1(ids map[int]int) int {
+	highId1 := [2]int{0, 0}
+	highId2 := [2]int{0, 0}
+	highId3 := [2]int{0, 0}
+
+	for i, amount := range ids {
+		switch {
+		case amount > highId1[1]:
+			highId3 = highId2
+			highId2 = highId1
+			highId1 = [2]int{i, amount}
+		case amount > highId2[1]:
+			highId3 = highId2
+			highId2 = [2]int{i, amount}
+		case amount > highId3[1]:
+			highId3 = [2]int{i, amount}
+		}
+	}
+
+	fmt.Println("High IDs:", highId1, highId2, highId3)
+
+	return highId1[0] * highId2[0] * highId3[0]
+}
+
+func part2(ids map[int]int) int {
+
+	highId1 := [2]int{0, 0}
+	highId2 := [2]int{0, 0}
+	highId3 := [2]int{0, 0}
+
+	for i, amount := range ids {
+		switch {
+		case amount < highId1[1] || highId1[1] == 0:
+			highId3 = highId2
+			highId2 = highId1
+			highId1 = [2]int{i, amount}
+		case amount < highId2[1] || highId2[1] == 0:
+			highId3 = highId2
+			highId2 = [2]int{i, amount}
+		case amount < highId3[1] || highId3[1] == 0:
+			highId3 = [2]int{i, amount}
+		}
+	}
+
+	fmt.Println("High IDs:", highId1, highId2, highId3)
+
+	return highId1[0] * highId2[0] * highId3[0]
 }
