@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"strings"
+	"time"
 
 	"advent_of_code_2026/input"
 )
@@ -21,10 +22,13 @@ func main() {
 	}
 	grid := parseInput(gridString)
 
+	timeStart := time.Now()
 	fmt.Println("Part 1:", Part1(grid))
+	fmt.Println("Part 1 took:", time.Since(timeStart))
+	timeStart = time.Now()
 	fmt.Println("Part 2:", Part2(grid))
+	fmt.Println("Part 2 took:", time.Since(timeStart))
 }
-
 
 func parseInput(gridString string) [][]bool {
 	grid := [][]bool{}
@@ -42,16 +46,12 @@ func parseInput(gridString string) [][]bool {
 	return grid
 }
 
-
 func Part1(grid [][]bool) int {
 	squares := 0
 	for i, row := range grid {
 		for j, cell := range row {
-			fmt.Printf("Checking cell (%d, %d)\n", i, j)
 			if cell {
-				fmt.Printf("Found filled cell at (%d, %d)\n", i, j)
-				for k:=1; i+k < len(grid) && j+k < len(row); k++ {
-					fmt.Printf("Checking potential square with top-left at (%d, %d) and size %d\n", i, j, k)
+				for k := 1; i+k < len(grid) && j+k < len(row); k++ {
 					if grid[i+k][j] && grid[i][j+k] && grid[i+k][j+k] {
 						squares++
 					}
@@ -62,8 +62,20 @@ func Part1(grid [][]bool) int {
 	return squares
 }
 
-
 func Part2(grid [][]bool) int {
-
-	return 0
+	squares := 0
+	for i, row := range grid {
+		for j, cell := range row {
+			if cell {
+				for k := 1; j-k >= 0; k++ {
+					for l := 0; i+l+k < len(grid) && j+l < len(row); l++ {
+						if grid[i+k][j+l] && grid[i+l][j-k] && grid[i+l+k][j+l-k] {
+							squares++
+						}
+					}
+				}
+			}
+		}
+	}
+	return squares
 }
