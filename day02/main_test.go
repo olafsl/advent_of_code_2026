@@ -17,7 +17,7 @@ func TestPart1(t *testing.T) {
 func TestPart2(t *testing.T) {
 	if Part2("rybryb") != 32 {
 		t.Errorf(`Output for "rybryb" does not match 32, but got %d`, Part2("rybryb"))
-	}	
+	}
 	if Part2("vrvbvg") != 33 {
 		t.Errorf(`Output for "vrvbvg" does not match 33, but got %d`, Part1("vrvbvg"))
 	}

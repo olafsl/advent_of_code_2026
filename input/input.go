@@ -7,7 +7,8 @@ import (
 )
 
 // ReadLines reads a text file and returns its lines as a slice of strings.
-func ReadLines(path string) ([]string, error) {
+func ReadLines() ([]string, error) {
+	path := "./input.txt"
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, err
@@ -29,7 +30,8 @@ func ReadLines(path string) ([]string, error) {
 }
 
 // ReadText reads an entire text file and returns its contents as a single string.
-func ReadText(path string) (string, error) {
+func ReadText() (string, error) {
+	path := "./input.txt"
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return "", err

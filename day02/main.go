@@ -3,18 +3,12 @@ package main
 import (
 	"fmt"
 	"log"
-	"os"
 
 	"advent_of_code_2026/input"
 )
 
 func main() {
-	path := "template/input.txt"
-	if len(os.Args) > 1 {
-		path = os.Args[1]
-	}
-
-	instructions, err := input.ReadText(path)
+	instructions, err := input.ReadText()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -22,8 +16,6 @@ func main() {
 	fmt.Println("Part 1:", Part1(instructions))
 	fmt.Println("Part 2:", Part2(instructions))
 }
-
-
 
 func Part1(instructions string) int {
 

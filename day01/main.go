@@ -3,18 +3,13 @@ package main
 import (
 	"fmt"
 	"log"
-	"os"
 
 	"advent_of_code_2026/input"
 )
 
 func main() {
-	path := "day01/input.txt"
-	if len(os.Args) > 1 {
-		path = os.Args[1]
-	}
 
-	lines, err := input.ReadLines(path)
+	lines, err := input.ReadLines()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -30,7 +25,7 @@ func PrepareInput(lines []string) map[int]int {
 	}
 
 	ids := make(map[int]int)
-	for _, id := range(nums) {
+	for _, id := range nums {
 		ids[id] += 1
 	}
 	return ids

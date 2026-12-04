@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"log"
-	"os"
 	"strings"
 	"time"
 
@@ -11,12 +10,7 @@ import (
 )
 
 func main() {
-	path := "template/input.txt"
-	if len(os.Args) > 1 {
-		path = os.Args[1]
-	}
-
-	gridString, err := input.ReadText(path)
+	gridString, err := input.ReadText()
 	if err != nil {
 		log.Fatal(err)
 	}

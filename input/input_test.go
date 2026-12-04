@@ -12,7 +12,7 @@ func TestReadLines(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	got, err := ReadLines(path)
+	got, err := ReadLines()
 	if err != nil {
 		t.Fatalf("ReadLines returned error: %v", err)
 	}
@@ -35,7 +35,7 @@ func TestReadText(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	got, err := ReadText(path)
+	got, err := ReadText()
 	if err != nil {
 		t.Fatalf("ReadText returned error: %v", err)
 	}

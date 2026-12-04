@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"log"
-	"os"
 	"strings"
 	"time"
 
@@ -11,17 +10,12 @@ import (
 )
 
 func main() {
-	path := "template/input.txt"
-	if len(os.Args) > 1 {
-		path = os.Args[1]
-	}
-
-	barcodes, err := input.ReadLines(path)
+	barcodes, err := input.ReadLines()
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	barcode, err := input.ReadText(path)
+	barcode, err := input.ReadText()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -38,10 +32,8 @@ func main() {
 func Part1(barcodes []string) int {
 	sum := 0
 	for _, barcode := range barcodes {
-		fmt.Println(barcode)
 		sum += InstructionsRequired(barcode)
 	}
-
 	return sum
 }
 
@@ -65,12 +57,6 @@ func IsInstructionLengthValid(barcode string, instructionLength int) bool {
 			return false
 		default:
 			set[i%instructionLength] = letter
-
-		}
-	}
-	for i, letter := range set {
-		if letter == "" {
-			set[i] = "?"
 		}
 	}
 	return true
