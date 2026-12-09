@@ -26,6 +26,9 @@ profile.cov
 go.work
 go.work.sum
 
+# Rust build artifacts
+/rust/target/
+
 # env file
 .env
 

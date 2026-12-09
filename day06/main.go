@@ -123,7 +123,9 @@ func Part2(connectionStrings []string) int {
 	for i := 2; i <= length; i++ {
 		id1 := grid[0][i-1]
 		id2 := grid[0][i-2]
-		
+		fmt.Println(id1, id2)
+
+	}
 	// 	previous := grid[0][i-2]
 	// 	bordering := grid[0][i-1]
 
