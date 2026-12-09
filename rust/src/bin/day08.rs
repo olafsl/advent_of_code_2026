@@ -1,14 +1,11 @@
-use std::process;
-use std::time::Instant;
+use std::fs::File;
+use std::io::{BufRead, BufReader};
 use std::ops::Range;
-
-use advent_of_code_2026::input;
+use std::time::Instant;
 
 fn main() {
-    let lines = input::read_lines().unwrap_or_else(|err| {
-        eprintln!("{err}");
-        process::exit(1);
-    });
+    let file: File = File::open("./inputs/day8.txt").unwrap();
+    let lines: Vec<String> = BufReader::new(file).lines().map(|x| x.unwrap()).collect();
 
     let time_start = Instant::now();
     println!("Part 1: {}", part_a(&lines));
@@ -43,17 +40,18 @@ fn part_a(input: &[String]) -> String {
     segment.to_string()
 }
 
-
-
-
-
-
 fn part_b(input: &[String]) -> String {
     let passphrase = input[0].replacen("Seed: ", "", 1);
     println!("Passphrase: {passphrase}");
-    let mut start: u64 = input[1].replacen("Password start: ", "", 1).parse().unwrap();
-    let length: u64 = input[2].replacen("Password length: ", "", 1).parse().unwrap();
-    
+    let mut start: u64 = input[1]
+        .replacen("Password start: ", "", 1)
+        .parse()
+        .unwrap();
+    let length: u64 = input[2]
+        .replacen("Password length: ", "", 1)
+        .parse()
+        .unwrap();
+
     start += 100_000_000_000_000;
 
     let target_start = start;
@@ -63,7 +61,7 @@ fn part_b(input: &[String]) -> String {
 
     let mut i = 1;
     while i == 1 || iterations.last().unwrap().end < target_end.try_into().unwrap() {
-        iterations.push(i-1..i*2-1);
+        iterations.push(i - 1..i * 2 - 1);
         i += 1;
     }
 
@@ -82,12 +80,11 @@ fn part_b(input: &[String]) -> String {
     }
     // println!("String needed: {string_needed}");
 
-
-
-    let passphrase_segment = &string_needed[(target_start - 1).try_into().unwrap()..target_end.try_into().unwrap()];
+    let passphrase_segment =
+        &string_needed[(target_start - 1).try_into().unwrap()..target_end.try_into().unwrap()];
     println!("Iteration length: {iterations:?}");
     println!("Passphrase segment: {passphrase_segment}");
-    return passphrase_segment.to_string()
+    return passphrase_segment.to_string();
 }
 
 #[cfg(test)]
