@@ -97,12 +97,10 @@ fn part_a(lines: Vec<String>) -> i64 {
         }
     }
 
-
     let sum: i64 = count_timecost(&grid);
     println!("Sum: {}", sum);
     return sum;
 }
-
 
 fn count_timecost(grid: &Grid) -> i64 {
     let mut sum: i64 = 0;
@@ -117,7 +115,7 @@ fn count_timecost(grid: &Grid) -> i64 {
                 Tile::CornerNW => 13,
                 _ => 0,
             };
-            let addition =  value * (((y as i64))  + (((x as i64) - 1) * 1000));
+            let addition = value * ((y as i64) + (((x as i64) - 1) * 1000));
             // println!("Tile ({},{}), {} has a value of {}", y, x, value, addition );
             sum += addition;
         }
@@ -220,7 +218,6 @@ mod tests {
         let expected = 12;
         let result = part_a(new_input);
 
-
         assert_eq!(result, expected);
     }
 
@@ -245,11 +242,9 @@ mod tests {
     //     let input: String = "F7F-.....7\n|||F..|L..\n..||FJL-..\n...LJF-..J\nL..7#L..-7\nF..JF-.F7|\n|F7#L..|||\n|||F...JLJ\n||||..---7\nLJLJL----J".to_string();
     //     let new_input: Vec<String> = input.split("\n").map(|x| x.to_string()).collect();
 
-
     //     let expected = 1853455;
     //     let result = part_a(new_input);
 
-        
     //     assert_eq!(result, expected);
     // }
 }

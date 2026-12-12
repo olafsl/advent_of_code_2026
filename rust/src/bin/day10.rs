@@ -358,7 +358,7 @@ mod tests {
         let expected_a = 28;
         let result_a = solve_maze(&new_input, Mode::Individual);
         assert_eq!(result_a, expected_a);
-        
+
         let expected_b = 21;
         let result_b = solve_maze(&new_input, Mode::Broadcast);
         assert_eq!(result_b, expected_b);
